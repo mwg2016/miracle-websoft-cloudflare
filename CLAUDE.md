@@ -15,7 +15,14 @@ Next.js 16 App Router · Tailwind CSS v4 · TypeScript · self-hosted on a Cloud
   After changing `.env.local`: `pm2 reload ecosystem.config.js --update-env`.
 
 ## Deploy
-Pushing to `main` runs `.github/workflows/deploy.yml` (needs repo secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`). Manual equivalent, in the live folder:
+Pushing to `main` runs `.github/workflows/deploy.yml` on a **GitHub self-hosted runner on the VPS itself** (`runs-on: [self-hosted, linux, vps-miraclewebsoft]`). No repo secrets or inbound SSH are needed — the runner connects out to GitHub. (GitHub-hosted runners + `appleboy/ssh-action` were dropped in Dec 2026 because the VPS firewall/fail2ban timed out their SSH connections on port 22.)
+- Runner lives in `~/actions-runner` (name/label `vps-miraclewebsoft`), runs as the `miraclewebsoft` user under PM2 as `gh-actions-runner` (saved in the PM2 dump, so it survives reboots via `pm2-miraclewebsoft.service`).
+- Check it: `pm2 logs gh-actions-runner`, or repo Settings → Actions → Runners (should be "Idle"). Restart: `pm2 restart gh-actions-runner`.
+- Re-register (e.g. after removal): get a token from Settings → Actions → Runners → New self-hosted runner, then `cd ~/actions-runner && ./config.sh --unattended --url https://github.com/mwg2016/miracle-websoft-cloudflare --token <TOKEN> --name vps-miraclewebsoft --labels vps-miraclewebsoft --work _work`.
+- The repo is public: keep "Require approval for all outside collaborators" set for fork PR workflows, so untrusted PRs can't run jobs on the production server.
+- The workflow ends with a health check (`curl` to `127.0.0.1:3008`), so a broken reload fails the run. In-progress deploys are not cancelled by newer pushes.
+
+Manual equivalent, in the live folder:
 ```bash
 git pull origin main
 npm ci
