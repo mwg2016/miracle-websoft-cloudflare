@@ -51,12 +51,12 @@ export const CONTACT = {
   website: 'miraclewebsoft.com',
 } as const
 
-// ─── Pricing (maths in paise so ₹1,599.20 is exact) ──────────────────────────
-export const FEE_PAISE = 199_900
+// ─── Pricing (maths in paise so fractional fees stay exact) ──────────────────────────
+export const FEE_PAISE = 150_000
 export const GROUP_DISCOUNT_PCT = 20
 export const GROUP_MIN = 3
 export const MAX_PARTICIPANTS = 30
-export const GROUP_FEE_PAISE = (FEE_PAISE * (100 - GROUP_DISCOUNT_PCT)) / 100 // 159_920
+export const GROUP_FEE_PAISE = (FEE_PAISE * (100 - GROUP_DISCOUNT_PCT)) / 100 // 120_000
 
 export function perPersonPaise(count: number): number {
   return count >= GROUP_MIN ? GROUP_FEE_PAISE : FEE_PAISE
@@ -66,7 +66,7 @@ export function totalPaise(count: number): number {
   return perPersonPaise(count) * count
 }
 
-/** 159920 → "₹1,599.20"; 199900 → "₹1,999". */
+/** 120000 → "₹1,200"; 159920 → "₹1,599.20". */
 export function rupees(paise: number): string {
   const whole = paise % 100 === 0
   return (

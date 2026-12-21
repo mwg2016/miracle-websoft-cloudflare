@@ -25,7 +25,7 @@ export default function StickyBar({ whatsapp }: { whatsapp: string }) {
     <div className={`wai-sticky ${visible ? 'is-visible' : ''}`} aria-hidden={!visible}>
       <a href="#pay" className="wai-sticky-main" tabIndex={visible ? 0 : -1}>
         <span>
-          <small>25 Dec – 3 Jan · ₹1,999</small>
+          <small>25 Dec – 3 Jan · ₹1,500</small>
           Scan &amp; pay now
         </span>
         <ArrowRight size={18} aria-hidden="true" />

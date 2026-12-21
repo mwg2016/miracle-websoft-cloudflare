@@ -19,7 +19,7 @@ import './training.css'
 const URL = `${SITE_URL}${PROGRAM.path}`
 const TITLE = '10-Day Winter AI Training in Rajpura (25 Dec – 3 Jan) | Miracle Websoft'
 const DESCRIPTION =
-  'Offline, hands-on AI training in Rajpura, Punjab for Class 5 onwards, college students, teachers and business owners. Learn ChatGPT, Claude & Gemini, create AI content and launch your own website. ₹1,999.'
+  'Offline, hands-on AI training in Rajpura, Punjab for Class 5 onwards, college students, teachers and business owners. Learn ChatGPT, Claude & Gemini, create AI content and launch your own website. ₹1,500.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
