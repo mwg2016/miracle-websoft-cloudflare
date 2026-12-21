@@ -68,6 +68,7 @@ export default function Header() {
   // Client-only clock check (false during SSR, so hydration stays consistent).
   const promoLive = useSyncExternalStore(noopSubscribe, () => Date.now() < BF_ENDS, () => false)
   const showPromo = promoLive && !pathname?.startsWith('/black-friday')
+  const standaloneLanding = pathname === '/winter-ai-training-rajpura'
   const [prevPathname, setPrevPathname] = useState(pathname)
   const [searchQuery, setSearchQuery] = useState('')
   const [suggestions, setSuggestions] = useState<{ title: string; href: string; type: string }[]>([])
@@ -144,10 +145,18 @@ export default function Header() {
         <header className="hdr">
           <div className="mw-container">
             <div className="flex items-center justify-between h-16 gap-6">
-              <Link href="/" aria-label="Miracle Websoft home" className="flex shrink-0 items-center gap-2.5">
-                <Image src="/miracle-websoft-logo.png" alt="" width={126} height={52} priority className="h-7 w-auto" />
-                <span className="hdr-wordmark">Miracle Websoft</span>
-              </Link>
+              {standaloneLanding ? (
+                // Standalone promo pages: the logo is not a link, so visitors stay on the page.
+                <span className="flex shrink-0 items-center gap-2.5">
+                  <Image src="/miracle-websoft-logo.png" alt="" width={126} height={52} priority className="h-7 w-auto" />
+                  <span className="hdr-wordmark">Miracle Websoft</span>
+                </span>
+              ) : (
+                <Link href="/" aria-label="Miracle Websoft home" className="flex shrink-0 items-center gap-2.5">
+                  <Image src="/miracle-websoft-logo.png" alt="" width={126} height={52} priority className="h-7 w-auto" />
+                  <span className="hdr-wordmark">Miracle Websoft</span>
+                </Link>
+              )}
 
               <nav className="hidden lg:flex items-center gap-7" aria-label="Main">
                 <div className="relative">

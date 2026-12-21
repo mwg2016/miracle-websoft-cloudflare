@@ -44,11 +44,10 @@ export const DETAILS_FORM_URL =
  */
 export const PAYMENT_QR_PATH = '/winter-ai/payment-qr.png'
 
+/** Organizer's instruction (2026-12-21): WhatsApp messages only on this page, no call links. */
 export const CONTACT = {
-  phoneHref: 'tel:+916239269736',
-  phoneLabel: '+91 6239 269736',
-  waNumber: '916239269736',
-  website: 'miraclewebsoft.com',
+  waLabel: '+91 81464 70461',
+  waNumber: '918146470461',
 } as const
 
 // ─── Pricing (maths in paise so fractional fees stay exact) ──────────────────────────
@@ -142,7 +141,7 @@ export const FAQS = [
   },
   {
     question: 'How do I book a seat and pay?',
-    answer: `1) Scan the UPI QR code on this page and pay the fee shown for your number of participants. 2) Fill in the details form (linked next to the QR) for each participant. Your seat is confirmed once we verify your payment. For any help, call or WhatsApp ${CONTACT.phoneLabel}.`,
+    answer: `1) Scan the UPI QR code on this page and pay the fee shown for your number of participants. 2) Fill in the details form (linked next to the QR) for each participant. Your seat is confirmed once we verify your payment. For any help, message us on WhatsApp at ${CONTACT.waLabel}.`,
   },
   {
     question: 'How does the 20% group discount work?',

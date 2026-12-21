@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import {
   ArrowRight, BadgePercent, Bot, Briefcase, Calendar, CheckCircle2, Clock, Code2, Gift, Globe2, GraduationCap,
-  MapPin, MessageCircle, Palette, Phone, Rocket, Smartphone, Sparkles, Trophy, Users, Wand2,
+  MapPin, MessageCircle, Palette, Rocket, Smartphone, Sparkles, Trophy, Users, Wand2,
 } from 'lucide-react'
-import Link from 'next/link'
 import FaqAccordionClient from '@/components/ui/FaqAccordionClient'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
@@ -117,8 +116,8 @@ export default function WinterAiTrainingPage() {
   return (
     <div className="wai">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      {/* Promo page: keep visitors here. Hide the Shopify promo bar, desktop nav and the site-wide sticky CTA. */}
-      <style>{`.hdr-promo, .hdr nav[aria-label="Main"], .sticky-cta { display: none !important; }`}</style>
+      {/* Standalone promo page: header shows only the logo (no nav, search, "Book a call" or menu); the site footer stays. */}
+      <style>{`.hdr-promo, .hdr nav[aria-label="Main"], .hdr .mw-container > div > div:last-child, .sticky-cta { display: none !important; }`}</style>
 
       {/* ─── HERO ───────────────────────────────────────────────────── */}
       <section className="wai-hero">
@@ -295,7 +294,7 @@ export default function WinterAiTrainingPage() {
               <li><Clock size={18} aria-hidden="true" /><span><b>2 hours a day</b><small>Choose your slot between 10 AM and 7 PM</small></span></li>
               <li><MapPin size={18} aria-hidden="true" /><span><b>{PROGRAM.venue.display}</b><small>100% offline, in-person</small></span></li>
               <li><BadgePercent size={18} aria-hidden="true" /><span><b>{rupees(FEE_PAISE)} per participant</b><small>{rupees(GROUP_FEE_PAISE)} each for groups of {GROUP_MIN}+</small></span></li>
-              <li><Phone size={18} aria-hidden="true" /><span><b><a href={CONTACT.phoneHref}>{CONTACT.phoneLabel}</a></b><small>Call or WhatsApp</small></span></li>
+              <li><MessageCircle size={18} aria-hidden="true" /><span><b><a href={WA_ENQUIRY} target="_blank" rel="noopener noreferrer">{CONTACT.waLabel}</a></b><small>WhatsApp messages only</small></span></li>
             </ul>
           </div>
         </div>
@@ -327,8 +326,7 @@ export default function WinterAiTrainingPage() {
           <address className="wai-contact">
             <span><b>Miracle Websoft</b></span>
             <span><MapPin size={16} aria-hidden="true" /> {PROGRAM.venue.display}</span>
-            <a href={CONTACT.phoneHref}><Phone size={16} aria-hidden="true" /> Call / WhatsApp: {CONTACT.phoneLabel}</a>
-            <Link href="/"><Globe2 size={16} aria-hidden="true" /> {CONTACT.website}</Link>
+            <a href={WA_ENQUIRY} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden="true" /> WhatsApp (message only): {CONTACT.waLabel}</a>
           </address>
         </div>
       </section>

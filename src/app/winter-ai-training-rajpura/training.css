@@ -217,6 +217,6 @@
 
 /* Payment QR */
 .wai-qr { margin: 1.25rem 0 0; display: grid; justify-items: center; gap: .6rem; padding: 1.25rem; border-radius: 18px; border: 2px dashed rgb(35 70 255 / .35); background: var(--wai-tint); text-align: center; }
-.wai-qr img { width: min(260px, 100%); height: auto; border-radius: 12px; background: #fff; padding: 8px; }
+.wai-qr img { width: min(300px, 100%); height: auto; border-radius: 12px; background: #fff; padding: 8px; }
 .wai-qr figcaption, .wai-qr p { font-size: .92rem; color: var(--wai-ink); }
 .wai-qr--soon svg { color: var(--wai-blue); }
