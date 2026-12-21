@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, MessageCircle } from 'lucide-react'
 
-// Mobile-only bar: Register + WhatsApp. Appears after the hero, hides while the form is on screen.
+// Mobile-only bar: Scan & Pay + WhatsApp. Appears after the hero, hides while the form is on screen.
 export default function StickyBar({ whatsapp }: { whatsapp: string }) {
   const [pastHero, setPastHero] = useState(false)
   const [formInView, setFormInView] = useState(false)
@@ -11,7 +11,7 @@ export default function StickyBar({ whatsapp }: { whatsapp: string }) {
     const onScroll = () => setPastHero(window.scrollY > 560)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    const form = document.getElementById('register')
+    const form = document.getElementById('pay')
     const obs = form ? new IntersectionObserver(([e]) => setFormInView(e.isIntersecting), { threshold: 0.05 }) : null
     if (form && obs) obs.observe(form)
     return () => {
@@ -23,10 +23,10 @@ export default function StickyBar({ whatsapp }: { whatsapp: string }) {
   const visible = pastHero && !formInView
   return (
     <div className={`wai-sticky ${visible ? 'is-visible' : ''}`} aria-hidden={!visible}>
-      <a href="#register" className="wai-sticky-main" tabIndex={visible ? 0 : -1}>
+      <a href="#pay" className="wai-sticky-main" tabIndex={visible ? 0 : -1}>
         <span>
           <small>25 Dec – 3 Jan · ₹1,999</small>
-          Register now
+          Scan &amp; pay now
         </span>
         <ArrowRight size={18} aria-hidden="true" />
       </a>

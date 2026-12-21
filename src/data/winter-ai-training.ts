@@ -5,11 +5,10 @@
  * from the organizer's brief. Do not add timings, seat counts, prizes, trainer
  * names or refund terms until the organizer confirms them.
  *
- * Registration flow (organizer's decision, 2026-12-21): no form and no payment
- * details on the website. Visitors tap "Register on WhatsApp"; the organizer
- * shares the UPI QR in the chat; after paying, the participant fills the
- * organizer's Google Form (REGISTRATION_FORM_URL). The organizer verifies each
- * payment manually and confirms the seat. The website never shows anyone as paid.
+ * Booking flow (organizer's decision, 2026-12-21): no "register" wording and no
+ * website form. Visitors scan the organizer's UPI QR on the page and pay, then
+ * fill the organizer's Google Form (DETAILS_FORM_URL). The organizer verifies
+ * each payment manually; the website never shows anyone as paid.
  */
 
 export const PROGRAM = {
@@ -36,8 +35,14 @@ export const PROGRAM = {
 } as const
 
 /** Organizer's Google Form, filled in after payment (given 2026-12-21). */
-export const REGISTRATION_FORM_URL =
+export const DETAILS_FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLScUz1p0HDsL8JnjHCNZn4A16ZKSqJAM_YR4Jr8dV69ei6065g/viewform'
+
+/**
+ * Organizer's UPI QR. Save it as public/winter-ai/payment-qr.png (square,
+ * 600×600 or larger). Until the file exists the page shows "QR coming soon".
+ */
+export const PAYMENT_QR_PATH = '/winter-ai/payment-qr.png'
 
 export const CONTACT = {
   phoneHref: 'tel:+916239269736',
@@ -81,18 +86,6 @@ export const WA_ENQUIRY = waLink(
   'Hi Miracle Websoft, I have a question about the 10-Day Winter AI Training Program in Rajpura.',
 )
 
-/** Prefilled "register me" WhatsApp message. Participant details go in the Google Form after payment. */
-export function waRegisterMessage(count: number): string {
-  return waLink(
-    [
-      `Hi Miracle Websoft, I want to register ${count} participant${count > 1 ? 's' : ''} for the 10-Day Winter AI Training Program (total ${rupees(totalPaise(count))}). Please share the payment details.`,
-      '',
-      'Name: ',
-      'Preferred class time (10 AM – 7 PM): ',
-    ].join('\n'),
-  )
-}
-
 // ─── FAQs (answers use only organizer-confirmed facts) ───────────────────────
 export const FAQS = [
   {
@@ -102,7 +95,7 @@ export const FAQS = [
   {
     question: 'What are the class timings?',
     answer:
-      'Timings are flexible. Each class is 2 hours a day, and you can choose a slot that suits you between 10 AM and 7 PM. Tell us your preferred time when you register on WhatsApp.',
+      'Timings are flexible. Each class is 2 hours a day, and you can choose a slot that suits you between 10 AM and 7 PM. Mention your preferred time in the details form or on WhatsApp.',
   },
   {
     question: 'How many days is the program and how long is each class?',
@@ -111,7 +104,7 @@ export const FAQS = [
   {
     question: 'Can a Class 5 student join?',
     answer:
-      'Yes. The program is open from Class 5 onwards. For school students, please include a parent or guardian name in the registration form.',
+      'Yes. The program is open from Class 5 onwards. For school students, please include a parent or guardian name in the details form.',
   },
   {
     question: 'Do I need previous coding or computer experience?',
@@ -148,17 +141,17 @@ export const FAQS = [
     answer: `${rupees(FEE_PAISE)} per participant. Groups of ${GROUP_MIN} or more pay ${rupees(GROUP_FEE_PAISE)} per participant (20% off).`,
   },
   {
-    question: 'How do I register and pay?',
-    answer: `1) Tap “Register on WhatsApp” on this page or message ${CONTACT.phoneLabel}, and we send you the payment details in the chat. 2) Make the payment. 3) Fill in the registration form (linked on this page) with each participant’s details. Your seat is confirmed once we verify your payment.`,
+    question: 'How do I book a seat and pay?',
+    answer: `1) Scan the UPI QR code on this page and pay the fee shown for your number of participants. 2) Fill in the details form (linked next to the QR) for each participant. Your seat is confirmed once we verify your payment. For any help, call or WhatsApp ${CONTACT.phoneLabel}.`,
   },
   {
     question: 'How does the 20% group discount work?',
-    answer: `Register ${GROUP_MIN} or more participants together and the fee drops from ${rupees(FEE_PAISE)} to ${rupees(GROUP_FEE_PAISE)} per participant. The whole group must be paid in one single payment. Individual or separate payments are not eligible for the group discount.`,
+    answer: `Join with ${GROUP_MIN} or more participants together and the fee drops from ${rupees(FEE_PAISE)} to ${rupees(GROUP_FEE_PAISE)} per participant. The whole group must be paid in one single payment. Individual or separate payments are not eligible for the group discount.`,
   },
   {
     question: 'How does the first-three-participants refund offer work?',
     answer:
-      'The first 3 successfully registered participants (payment made and verified) will receive a 100% refund of the registration fee. The full offer terms and the refund process will be shared once confirmed by the organizer.',
+      'The first 3 participants whose payment is made and verified will receive a 100% refund of the fee. The full offer terms and the refund process will be shared once confirmed by the organizer.',
   },
   {
     question: 'Is there an AI competition?',
@@ -167,6 +160,6 @@ export const FAQS = [
   },
   {
     question: 'Are seats limited?',
-    answer: 'Yes, seats are limited, so we recommend registering early. Message us on WhatsApp to check availability.',
+    answer: 'Yes, seats are limited, so we recommend booking early. Message us on WhatsApp to check availability.',
   },
 ]

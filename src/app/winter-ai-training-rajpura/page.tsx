@@ -5,11 +5,13 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import FaqAccordionClient from '@/components/ui/FaqAccordionClient'
-import RegisterBox from './RegisterBox'
+import { existsSync } from 'node:fs'
+import path from 'node:path'
+import PayBox from './PayBox'
 import GroupCalculator from './GroupCalculator'
 import StickyBar from './StickyBar'
 import {
-  CONTACT, FAQS, FEE_PAISE, GROUP_FEE_PAISE, GROUP_MIN, PROGRAM, WA_ENQUIRY, rupees,
+  CONTACT, FAQS, FEE_PAISE, GROUP_FEE_PAISE, GROUP_MIN, PAYMENT_QR_PATH, PROGRAM, WA_ENQUIRY, rupees,
 } from '@/data/winter-ai-training'
 import { ORG_ID, SITE_URL, breadcrumb, faqPage, renderJsonLd } from '@/lib/jsonld'
 import './training.css'
@@ -99,7 +101,7 @@ const jsonLd = renderJsonLd([
       price: FEE_PAISE / 100,
       priceCurrency: 'INR',
       availability: 'https://schema.org/LimitedAvailability',
-      url: `${URL}#register`,
+      url: `${URL}#pay`,
     },
   },
   breadcrumb([
@@ -110,6 +112,8 @@ const jsonLd = renderJsonLd([
 ])
 
 export default function WinterAiTrainingPage() {
+  const qrReady = existsSync(path.join(process.cwd(), 'public', PAYMENT_QR_PATH))
+
   return (
     <div className="wai">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
@@ -136,7 +140,7 @@ export default function WinterAiTrainingPage() {
               <li className="is-price"><BadgePercent size={18} aria-hidden="true" /><span><b>Only {rupees(FEE_PAISE)}</b><small>per participant</small></span></li>
             </ul>
             <div className="wai-ctas">
-              <a href="#register" className="wai-btn wai-btn--primary">Register Now <ArrowRight size={18} aria-hidden="true" /></a>
+              <a href="#pay" className="wai-btn wai-btn--primary">Scan &amp; Pay {rupees(FEE_PAISE)} <ArrowRight size={18} aria-hidden="true" /></a>
               <a href="#learn" className="wai-btn wai-btn--ghost">Explore What You’ll Learn</a>
             </div>
           </div>
@@ -216,26 +220,26 @@ export default function WinterAiTrainingPage() {
         <div className="wai-wrap">
           <div className="wai-head">
             <p className="wai-eyebrow">Special offers</p>
-            <h2>Register early. Come together. Save more.</h2>
+            <h2>Pay early. Come together. Save more.</h2>
           </div>
           <div className="wai-offers">
             <article className="wai-offer wai-offer--gold wai-reveal">
-              <span className="wai-offer-badge"><Gift size={16} aria-hidden="true" /> Early Registration Offer</span>
+              <span className="wai-offer-badge"><Gift size={16} aria-hidden="true" /> Early Bird Offer</span>
               <p className="wai-offer-big">100% fee refund</p>
-              <p>The <b>first 3 successfully registered participants</b> will receive a 100% registration fee refund.</p>
+              <p>The <b>first 3 participants whose payment is verified</b> will receive a 100% fee refund.</p>
               <p className="wai-fine">
-                “Successfully registered” means payment made and verified by our team. Full offer terms and the refund process
+                Full offer terms and the refund process
                 will be shared once confirmed by the organizer.
               </p>
-              <a href="#register" className="wai-btn wai-btn--dark">Register now <ArrowRight size={18} aria-hidden="true" /></a>
+              <a href="#pay" className="wai-btn wai-btn--dark">Scan &amp; Pay now <ArrowRight size={18} aria-hidden="true" /></a>
             </article>
 
             <article className="wai-offer wai-offer--blue wai-reveal">
-              <span className="wai-offer-badge"><Users size={16} aria-hidden="true" /> Group Registration Offer</span>
+              <span className="wai-offer-badge"><Users size={16} aria-hidden="true" /> Group Offer</span>
               <p className="wai-offer-big">20% off for {GROUP_MIN}+</p>
               <p>
                 Regular fee <s>{rupees(FEE_PAISE)}</s> → <b>{rupees(GROUP_FEE_PAISE)}</b> per participant when {GROUP_MIN} or more
-                register together.
+                join together.
               </p>
               <GroupCalculator />
               <p className="wai-fine">
@@ -274,18 +278,18 @@ export default function WinterAiTrainingPage() {
         </div>
       </section>
 
-      {/* ─── REGISTER & PAY ─────────────────────────────────────────── */}
-      <section className="wai-sec wai-sec--tint" id="register">
+      {/* ─── SCAN & PAY ─────────────────────────────────────────────── */}
+      <section className="wai-sec wai-sec--tint" id="pay">
         <div className="wai-wrap">
           <div className="wai-head">
-            <p className="wai-eyebrow">Register</p>
-            <h2>Book your seat in 3 simple steps.</h2>
+            <p className="wai-eyebrow">Scan &amp; pay</p>
+            <h2>Scan, pay and book your seat.</h2>
             <p>
-              Message us on WhatsApp for payment details, pay, then fill the registration form. We confirm your seat once the payment is verified.
+              Choose the number of participants, scan the QR and pay the amount shown, then fill the details form. We confirm your seat once the payment is verified.
             </p>
           </div>
           <div className="wai-reg-grid">
-            <RegisterBox />
+            <PayBox qrReady={qrReady} />
             <ul className="wai-reg-facts">
               <li><Calendar size={18} aria-hidden="true" /><span><b>{PROGRAM.datesLabel}</b><small>{PROGRAM.days} days</small></span></li>
               <li><Clock size={18} aria-hidden="true" /><span><b>2 hours a day</b><small>Choose your slot between 10 AM and 7 PM</small></span></li>
@@ -312,10 +316,10 @@ export default function WinterAiTrainingPage() {
       {/* ─── FINAL CTA + CONTACT ────────────────────────────────────── */}
       <section className="wai-final">
         <div className="wai-wrap">
-          <p className="wai-pill wai-pill--yellow">LIMITED SEATS — REGISTER TODAY!</p>
+          <p className="wai-pill wai-pill--yellow">LIMITED SEATS — BOOK TODAY!</p>
           <h2>Learn AI. Create Real Projects. Become Future Ready.</h2>
           <div className="wai-ctas wai-ctas--center">
-            <a href="#register" className="wai-btn wai-btn--yellow">Register Now <ArrowRight size={18} aria-hidden="true" /></a>
+            <a href="#pay" className="wai-btn wai-btn--yellow">Scan &amp; Pay Now <ArrowRight size={18} aria-hidden="true" /></a>
             <a href={WA_ENQUIRY} target="_blank" rel="noopener noreferrer" className="wai-btn wai-btn--ghost-light">
               <MessageCircle size={18} aria-hidden="true" /> WhatsApp us
             </a>
