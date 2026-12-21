@@ -37,7 +37,7 @@ export default function PayBox({ qrReady }: { qrReady: boolean }) {
       {qrReady ? (
         <figure className="wai-qr">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={PAYMENT_QR_PATH} alt="Miracle Websoft UPI payment QR code" width={260} height={260} />
+          <img src={PAYMENT_QR_PATH} alt="UPI payment QR code (UPI ID: preet120715-2@oksbi)" width={562} height={596} />
           <figcaption>Scan with any UPI app and pay <strong>{rupees(total)}</strong></figcaption>
         </figure>
       ) : (
