@@ -45,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/services/custom-web-development`,                     priority: 0.7,  changeFrequency: 'monthly' as const },
 
     // ── Tier 3: Company & content ────────────────────────────────────────────
+    { url: `${BASE}/winter-ai-training-rajpura`,                          priority: 0.7,  changeFrequency: 'weekly'  as const, lastModified: '2026-12-21' },
     { url: `${BASE}/about`,                                               priority: 0.8,  changeFrequency: 'monthly' as const },
     { url: `${BASE}/resources`,                                           priority: 0.8,  changeFrequency: 'weekly'  as const },
     { url: `${BASE}/blog`,                                                priority: 0.8,  changeFrequency: 'weekly'  as const },
