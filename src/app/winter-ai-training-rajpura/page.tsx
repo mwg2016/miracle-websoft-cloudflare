@@ -133,7 +133,7 @@ export default function WinterAiTrainingPage() {
             </p>
             <ul className="wai-facts" aria-label="Program highlights">
               <li><Calendar size={18} aria-hidden="true" /><span><b>25 December – 3 January</b><small>10 days</small></span></li>
-              <li><MapPin size={18} aria-hidden="true" /><span><b>Offline in Rajpura</b><small>In-person training</small></span></li>
+              <li><MapPin size={18} aria-hidden="true" /><span><b><a href={PROGRAM.venue.mapUrl} target="_blank" rel="noopener noreferrer">Offline in Rajpura</a></b><small>In-person training</small></span></li>
               <li><GraduationCap size={18} aria-hidden="true" /><span><b>Class 5th onwards</b><small>Students to business owners</small></span></li>
               <li><Clock size={18} aria-hidden="true" /><span><b>2-hour class daily</b><small>Flexible, 10 AM – 7 PM</small></span></li>
               <li className="is-price"><BadgePercent size={18} aria-hidden="true" /><span><b>Only {rupees(FEE_PAISE)}</b><small>per participant</small></span></li>
@@ -292,7 +292,7 @@ export default function WinterAiTrainingPage() {
             <ul className="wai-reg-facts">
               <li><Calendar size={18} aria-hidden="true" /><span><b>{PROGRAM.datesLabel}</b><small>{PROGRAM.days} days</small></span></li>
               <li><Clock size={18} aria-hidden="true" /><span><b>2 hours a day</b><small>Choose your slot between 10 AM and 7 PM</small></span></li>
-              <li><MapPin size={18} aria-hidden="true" /><span><b>{PROGRAM.venue.display}</b><small>100% offline, in-person</small></span></li>
+              <li><MapPin size={18} aria-hidden="true" /><span><b><a href={PROGRAM.venue.mapUrl} target="_blank" rel="noopener noreferrer">{PROGRAM.venue.display}</a></b><small>100% offline, in-person</small></span></li>
               <li><BadgePercent size={18} aria-hidden="true" /><span><b>{rupees(FEE_PAISE)} per participant</b><small>{rupees(GROUP_FEE_PAISE)} each for groups of {GROUP_MIN}+</small></span></li>
               <li><MessageCircle size={18} aria-hidden="true" /><span><b><a href={WA_ENQUIRY} target="_blank" rel="noopener noreferrer">{CONTACT.waLabel}</a></b><small>WhatsApp messages only</small></span></li>
             </ul>
@@ -325,7 +325,7 @@ export default function WinterAiTrainingPage() {
           </div>
           <address className="wai-contact">
             <span><b>Miracle Websoft</b></span>
-            <span><MapPin size={16} aria-hidden="true" /> {PROGRAM.venue.display}</span>
+            <a href={PROGRAM.venue.mapUrl} target="_blank" rel="noopener noreferrer"><MapPin size={16} aria-hidden="true" /> {PROGRAM.venue.display}</a>
             <a href={WA_ENQUIRY} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden="true" /> WhatsApp (message only): {CONTACT.waLabel}</a>
           </address>
         </div>

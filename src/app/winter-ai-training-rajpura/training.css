@@ -175,7 +175,7 @@
 .wai-reg-time { display: flex; align-items: center; gap: .5rem; margin: 1.25rem 0 1rem; padding: .7rem .9rem; border-radius: 12px; background: var(--wai-tint); color: var(--wai-ink); font-weight: 600; font-size: .92rem; }
 .wai-reg-time svg { color: var(--wai-blue); flex-shrink: 0; }
 .wai-reg-facts { display: grid; gap: .65rem; }
-.wai-reg-facts a { color: inherit; }
+.wai-facts a, .wai-reg-facts a { color: inherit; text-decoration: underline; }
 
 /* FAQ */
 .wai-faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 2.5rem; }

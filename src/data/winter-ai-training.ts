@@ -26,6 +26,8 @@ export const PROGRAM = {
     locality: 'Rajpura',
     region: 'Punjab',
     country: 'IN',
+    /** Organizer's Google listing (given 2026-12-23). */
+    mapUrl: 'https://share.google/pIWn2rDNkW8mB9NCO',
   },
   eligibility: 'Class 5 onwards, college students, teachers, business owners, shopkeepers and beginners',
   trainer: 'Experienced technology industry experts',
